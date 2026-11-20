@@ -464,11 +464,11 @@ def cari_barang(kata):
     return [b for b in db["barang"] if kata in b["kode"].lower() or kata in b["nama"].lower()]
 
 def tabel_barang(daftar, peran):
-    """Tabel barang. Admin dan gudang melihat stok minimum dan status; kasir tidak."""
+    """Tabel barang. Admin dan gudang melihat stok minimum, status, dan tanda ⚠️."""
     if not daftar:
         print("Tidak ada data barang.")
         return
-    kepala = ["Kode", "Nama", "Kategori", "Harga", "Stok"]
+    kepala = ["Kode", "Nama", "Kategori", "Harga jual", "Stok"]
     rata = ["<", "<", "<", ">", ">"]
     if peran != "kasir":
         kepala += ["Min", "Status"]
@@ -479,7 +479,14 @@ def tabel_barang(daftar, peran):
         if peran != "kasir":
             sel += [b["stok_min"], status_stok(b)]
         baris.append(sel)
-    cetak(format_tabel(kepala, baris, rata))
+    hasil = format_tabel(kepala, baris, rata)
+    if peran != "kasir":
+        tanda = ["  ", "  "] + ["⚠️ " if status_stok(b) != "AMAN" else "  " for b in daftar]
+        hasil = [t + h for t, h in zip(tanda, hasil)]
+    cetak(hasil)
+    if peran != "kasir" and any(status_stok(b) != "AMAN" for b in daftar):
+        print("\nKeterangan:\n⚠️ : Stok hampir habis atau habis!")
+
 
 def cari_barang_menu(peran):
     kata = input_teks("Kata kunci (kode atau nama): ")
@@ -700,7 +707,7 @@ def cetak_peringatan():
     lebar = max(len(b["nama"]) for b in daftar)
     for b in daftar:
         print(f"⚠️ {b['kode']}  {b['nama']:<{lebar}}  stok {b['stok']:<4} min {b['stok_min']:<4} {status_stok(b)}")
-        
+
 def hitung_status():
     jumlah = {"AMAN": 0, "MINIMUM": 0, "HABIS": 0}
     for b in db["barang"]:
@@ -711,8 +718,7 @@ def daftar_stok():
     print("\nDAFTAR STOK")
     tabel_barang(db["barang"], "gudang")
     j = hitung_status()
-    print(f"\nAMAN: {j['AMAN']} | MINIMUM: {j['MINIMUM']} | HABIS: {j['HABIS']}\n")
-    cetak_peringatan()
+    print(f"\nAMAN: {j['AMAN']} | MINIMUM: {j['MINIMUM']} | HABIS: {j['HABIS']}")
 
 def kartu_stok():
     print("\nKARTU STOK")
@@ -799,6 +805,7 @@ def tambah_item(keranjang):
     print(f"{b['nama']} x{jumlah} masuk keranjang.")
 
 def pilih_item_keranjang(keranjang):
+    tampilkan_keranjang(keranjang)          # isi keranjang tampil dulu
     daftar = list(keranjang.keys())
     while True:
         no = input_angka("Nomor item (atau 'batal'): ", 1, boleh_batal=True)
@@ -890,7 +897,8 @@ def bayar_transaksi(kasir, keranjang):
     total = hitung_total(keranjang)
     print(f"\nTOTAL YANG HARUS DIBAYAR : {rupiah(total)}")
     while True:
-        bayar = input_angka("Uang bayar (Rp) (atau 'batal'): ", 1, boleh_batal=True)
+        bayar = input_angka("Uang bayar (Enter = uang pas, 'batal' = kembali): ", 1,
+                            boleh_batal=True, default=total)
         if bayar is None:
             return False
         if bayar < total:
@@ -959,7 +967,8 @@ def susun_laporan_penjualan(awal, akhir):
     baris += format_tabel(["No", "Tanggal", "Waktu", "Kasir", "Total", "Bayar", "Kembali"], isi,
                           ["<", "<", "<", "<", ">", ">", ">"])
     baris += ["", f"Jumlah transaksi : {len(trx)}",
-              f"Total penjualan  : {rupiah(sum(t['total'] for t in trx))}", ""]
+              f"Total penjualan  : {rupiah(sum(t['total'] for t in trx))}",
+              f"Untung kotor     : {rupiah(untung_kotor(nomor))}", ""]
 
     per_hari = {}
     for t in trx:
@@ -969,15 +978,22 @@ def susun_laporan_penjualan(awal, akhir):
     baris += [f"{tampil_tanggal(h)} : {jml} transaksi, {rupiah(tot)}"
               for h, (jml, tot) in sorted(per_hari.items())]
 
-    terjual = {}                                     # kode -> [nama, jumlah]
+    terjual = {}                                     # kode -> [nama, jumlah, omzet, untung]
     for d in db["detail"]:
         if d["no"] in nomor:
-            terjual.setdefault(d["kode"], [d["nama"], 0])[1] += d["jumlah"]
-    terlaris = sorted(terjual.items(), key=lambda x: (-x[1][1], x[0]))[:5]   # seri: kode
-    baris += ["", "5 BARANG TERLARIS"]
-    baris += format_tabel(["No", "Kode", "Nama", "Terjual"],
-                          [[i, kode, v[0], v[1]] for i, (kode, v) in enumerate(terlaris, start=1)],
-                          [">", "<", "<", ">"])
+            beli = harga_beli(d["kode"])
+            r = terjual.setdefault(d["kode"], [d["nama"], 0, 0, 0])
+            r[1] += d["jumlah"]
+            r[2] += d["subtotal"]
+            r[3] += (d["harga"] - beli) * d["jumlah"] if beli > 0 else 0
+    urut = sorted(terjual.items(), key=lambda x: (-x[1][1], x[0]))     # seri: urut kode
+    baris += ["", "BARANG TERJUAL"]
+    baris += format_tabel(["No", "Kode", "Nama", "Terjual", "Penjualan", "Untung kotor"],
+                          [[i, k, v[0], v[1], rupiah(v[2]), rupiah(v[3])]
+                           for i, (k, v) in enumerate(urut, start=1)],
+                          [">", "<", "<", ">", ">", ">"])
+    baris.append("5 terlaris: " + ", ".join(f"{k} ({v[1]})" for k, v in urut[:5]))
+    baris.append("Untung kotor hanya dihitung untuk barang yang harga belinya sudah diisi.")
 
     per_kasir = {}
     for t in trx:
@@ -986,6 +1002,7 @@ def susun_laporan_penjualan(awal, akhir):
     baris += ["", "TOTAL PENJUALAN PER KASIR"]
     baris += [f"{k} : {jml} transaksi, {rupiah(tot)}" for k, (jml, tot) in sorted(per_kasir.items())]
     return baris
+
 
 
 def laporan_penjualan():
