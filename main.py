@@ -952,6 +952,28 @@ def judul_laporan(nama, awal, akhir):
             f"Periode : {tampil_tanggal(awal)} s.d. {tampil_tanggal(akhir)}",
             f"Dicetak : {datetime.now():%d-%m-%Y %H:%M:%S}", ""]
 
+PERIODE = {"1": "Hari ini", "2": "Minggu ini", "3": "Bulan ini"}
+
+
+def awal_periode(kode):
+    """Tanggal awal (YYYY-MM-DD) untuk hari ini / minggu ini (mulai Senin) / bulan ini."""
+    hari = date.today()
+    if kode == "2":
+        hari -= timedelta(days=hari.weekday())
+    elif kode == "3":
+        hari = hari.replace(day=1)
+    return hari.isoformat()
+
+
+def untung_kotor(nomor):
+    """(harga jual - harga beli) x jumlah. Barang tanpa harga beli tidak dihitung."""
+    untung = 0
+    for d in db["detail"]:
+        beli = harga_beli(d["kode"])
+        if d["no"] in nomor and beli > 0:
+            untung += (d["harga"] - beli) * d["jumlah"]
+    return untung
+
 
 def susun_laporan_penjualan(awal, akhir):
     """Return list baris laporan, atau None bila tidak ada transaksi."""
@@ -1003,16 +1025,39 @@ def susun_laporan_penjualan(awal, akhir):
     baris += [f"{k} : {jml} transaksi, {rupiah(tot)}" for k, (jml, tot) in sorted(per_kasir.items())]
     return baris
 
+def ringkasan_periode():
+    """Tabel hari ini / minggu ini / bulan ini."""
+    hari_ini = tanggal_hari_ini()
+    baris = []
+    for kode, nama in PERIODE.items():
+        trx = [t for t in db["transaksi"] if awal_periode(kode) <= t["tanggal"] <= hari_ini]
+        baris.append([nama, len(trx), rupiah(sum(t["total"] for t in trx)),
+                      rupiah(untung_kotor({t["no"] for t in trx}))])
+    cetak(format_tabel(["Periode", "Transaksi", "Penjualan", "Untung kotor"], baris,
+                       ["<", ">", ">", ">"]))
+    print("Untung kotor = (harga jual - harga beli) x jumlah terjual.")
 
 
 def laporan_penjualan():
     print("\nLAPORAN PENJUALAN")
-    awal, akhir = input_rentang_tanggal()
-    baris = susun_laporan_penjualan(awal, akhir)
-    if baris is None:
-        print("Tidak ada data transaksi pada periode ini.")
-        return
-    tampilkan_dan_tawarkan_simpan(baris, "laporan_penjualan", awal, akhir)
+    ringkasan_periode()
+    while True:
+        print("\nLihat barang terjual: 1. Hari ini  2. Minggu ini  3. Bulan ini  4. Pilih tanggal")
+        pilih = input("Pilih (Enter = selesai): ").strip()
+        if not pilih:
+            return
+        if pilih in PERIODE:
+            awal, akhir = awal_periode(pilih), tanggal_hari_ini()
+        elif pilih == "4":
+            awal, akhir = input_rentang_tanggal()
+        else:
+            print("Pilihan tidak valid.")
+            continue
+        baris = susun_laporan_penjualan(awal, akhir)
+        if baris is None:
+            print("Tidak ada data transaksi pada periode ini.")
+            continue
+        tampilkan_dan_tawarkan_simpan(baris, "laporan_penjualan", awal, akhir)
 
 
 def susun_laporan_gudang(awal, akhir):
