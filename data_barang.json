@@ -1,0 +1,162 @@
+{
+    "B001": {
+        "nama": "AQUA",
+        "stok": 0,
+        "min": 30,
+        "harga_jual": 3000,
+        "harga_beli": 2800,
+        "terhapus": 0
+    },
+    "B002": {
+        "nama": "CHITATO",
+        "stok": 27,
+        "min": 20,
+        "harga_jual": 10000,
+        "harga_beli": 9600,
+        "terhapus": 0
+    },
+    "B003": {
+        "nama": "INDOMIE GORENG",
+        "stok": 98,
+        "min": 50,
+        "harga_jual": 3500,
+        "harga_beli": 3000,
+        "terhapus": 0
+    },
+    "B004": {
+        "nama": "INDOMIE SOTO",
+        "stok": 90,
+        "min": 50,
+        "harga_jual": 3000,
+        "harga_beli": 2600,
+        "terhapus": 0
+    },
+    "B005": {
+        "nama": "INDOMIE KARI AYAM",
+        "stok": 89,
+        "min": 50,
+        "harga_jual": 3500,
+        "harga_beli": 3000,
+        "terhapus": 0
+    },
+    "B006": {
+        "nama": "MINYAK BIMOLI 1L",
+        "stok": 98,
+        "min": 50,
+        "harga_jual": 25000,
+        "harga_beli": 23000,
+        "terhapus": 0
+    },
+    "B007": {
+        "nama": "MINYAK SUNCO 1L",
+        "stok": 100,
+        "min": 50,
+        "harga_jual": 37000,
+        "harga_beli": 35200,
+        "terhapus": 0
+    },
+    "B008": {
+        "nama": "KECAP MANIS",
+        "stok": 90,
+        "min": 50,
+        "harga_jual": 5000,
+        "harga_beli": 4300,
+        "terhapus": 0
+    },
+    "B009": {
+        "nama": "KECAP ASIN",
+        "stok": 1,
+        "min": 40,
+        "harga_jual": 16000,
+        "harga_beli": 15500,
+        "terhapus": 0
+    },
+    "B010": {
+        "nama": "SUNLIGHT 650ML",
+        "stok": 99,
+        "min": 50,
+        "harga_jual": 10000,
+        "harga_beli": 9250,
+        "terhapus": 0
+    },
+    "B011": {
+        "nama": "MILO",
+        "stok": 9,
+        "min": 50,
+        "harga_jual": 2500,
+        "harga_beli": 1900,
+        "terhapus": 0
+    },
+    "B012": {
+        "nama": "SABUN MANDI CAIR LUX 200ML",
+        "stok": 103,
+        "min": 20,
+        "harga_jual": 6000,
+        "harga_beli": 5350,
+        "terhapus": 0
+    },
+    "B013": {
+        "nama": "TEPUNG ROSE BRAND 200gr",
+        "stok": 100,
+        "min": 20,
+        "harga_jual": 3000,
+        "harga_beli": 2400,
+        "terhapus": 0
+    },
+    "B014": {
+        "nama": "PENCIL 2B",
+        "harga_beli": 2000,
+        "harga_jual": 2500,
+        "stok": 91,
+        "min": 50,
+        "terhapus": 0
+    },
+    "B015": {
+        "nama": "LE MINERALE",
+        "harga_beli": 2900,
+        "harga_jual": 3500,
+        "stok": 100,
+        "min": 50,
+        "terhapus": 0
+    },
+    "B016": {
+        "nama": "NABATI COKLAT",
+        "harga_beli": 1800,
+        "harga_jual": 2000,
+        "stok": 100,
+        "min": 30,
+        "terhapus": 0
+    },
+    "B017": {
+        "nama": "COKLAT SILVERQUEEN CHUNKY BAR 82gr",
+        "harga_beli": 26600,
+        "harga_jual": 27000,
+        "stok": 100,
+        "min": 20,
+        "terhapus": 0
+    },
+    "B018": {
+        "nama": "sf",
+        "harga_beli": 12,
+        "harga_jual": 12,
+        "stok": 0,
+        "min": 1,
+        "terhapus": 0
+    },
+    "B019": {
+        "nama": "asdf",
+        "harga_beli": 12000,
+        "harga_jual": 15000,
+        "stok": 300,
+        "min": 4,
+        "terhapus": 0
+    },
+    "B020": {
+        "nama": "DETERGEN CAIR REVILL 675 ml",
+        "harga_beli": 20000,
+        "harga_jual": 20900,
+        "stok": 100,
+        "min": 20,
+        "terhapus": 0
+    }
+}

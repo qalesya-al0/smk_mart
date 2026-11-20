@@ -1,0 +1,166 @@
+
+[2026-10-19 23:05:36.192578] Kasir: jeffrey
+- CHITATO x10 = Rp 100000
+- AQUA x1 = Rp 3000
+- MIE KUAH KARI x2 = Rp 6000
+TOTAL BAYAR = Rp 109000
+------------------------------
+
+[2026-10-19 23:19:17.794800] Kasir: jeffrey
+- AQUA x2 = Rp 6000
+- SUNLIGHT 650ML x1 = Rp 10000
+- INDOMIE GORENG x2 = Rp 7000
+TOTAL BAYAR = Rp 23000
+------------------------------
+
+[2026-10-19 23:20:48.298762] Kasir: jeffrey
+- AQUA x1 = Rp 3000
+TOTAL BAYAR = Rp 3000
+------------------------------
+
+[2026-10-19 23:23:54.100947] Kasir: tyo
+- AQUA x1 = Rp 3000
+TOTAL BAYAR = Rp 3000
+------------------------------
+
+[2026-10-25 01:12:23.080938] Kasir: jeffrey
+- INDOMIE KARI AYAM x3 = Rp 9000
+- CHITATO x1 = Rp 10000
+- AQUA x3 = Rp 9000
+TOTAL BAYAR = Rp 28000
+------------------------------
+
+[2026-11-03 11:43:49.941277] Kasir: Alia
+- MILO x90 = Rp 225000
+TOTAL BAYAR = Rp 225000
+------------------------------
+
+[2026-11-04 14:25:27.657471] Kasir: jeffrey
+- AQUA x5 = Rp 15000
+- INDOMIE KARI AYAM x3 = Rp 9000
+- SABUN MANDI CAIR LUX 200ML x2 = Rp 12000
+TOTAL BAYAR = Rp 36000
+------------------------------
+
+[2026-11-12 07:21:29.650992] Kasir: Tyo
+- INDOMIE SOTO x1 @ Rp 3.000 = Rp 3.000
+- SABUN MANDI CAIR LUX 200ML x2 @ Rp 6.000 = Rp 12.000
+TOTAL BAYAR = Rp 15.000
+METODE      = TUNAI
+DIBAYAR     = Rp 20.000
+KEMBALIAN   = Rp 5.000
+------------------------------
+
+[2026-11-12 07:51:52.558582] Kasir: Tyo
+- INDOMIE KARI AYAM x1 @ Rp 3.500 = Rp 3.500
+- KECAP ASIN x2 @ Rp 15.000 = Rp 30.000
+TOTAL BAYAR = Rp 33.500
+METODE      = QRIS
+DIBAYAR     = Rp 33.500
+KEMBALIAN   = Rp 0
+------------------------------
+
+[2026-11-12 08:10:37.164926] Kasir: Tyo
+- MINYAK BIMOLI 1L x1 @ Rp 25.000 = Rp 25.000
+TOTAL BAYAR = Rp 25.000
+METODE      = TUNAI
+DIBAYAR     = Rp 25.000
+KEMBALIAN   = Rp 0
+------------------------------
+
+[2026-11-12 09:27:21.657937] Kasir: Anne
+- KECAP MANIS x2 @ Rp 5.000 = Rp 10.000
+TOTAL BAYAR = Rp 10.000
+METODE      = TUNAI
+DIBAYAR     = Rp 15.000
+KEMBALIAN   = Rp 5.000
+------------------------------
+
+[2026-11-12 21:43:06.892811] Kasir: jeffrey
+- AQUA x2 @ Rp 3.000 = Rp 6.000
+- INDOMIE KARI AYAM x1 @ Rp 3.500 = Rp 3.500
+- LE MINERALE x5 @ Rp 3.000 = Rp 15.000
+TOTAL BAYAR = Rp 24.500
+METODE      = TUNAI
+DIBAYAR     = Rp 50.000
+KEMBALIAN   = Rp 25.500
+------------------------------
+
+[16-11-2026 01:53:27] Kasir: Tyo
+- AQUA x5 @ Rp 3.000 = Rp 15.000
+- INDOMIE KARI AYAM x1 @ Rp 3.500 = Rp 3.500
+TOTAL BAYAR = Rp 18.500
+METODE      = TUNAI
+DIBAYAR     = Rp 50.000
+KEMBALIAN   = Rp 31.500
+------------------------------
+
+[16-11-2026 01:58:28] Kasir: nic
+- MINYAK BIMOLI 1L x1 @ Rp 25.000 = Rp 25.000
+TOTAL BAYAR = Rp 25.000
+METODE      = TUNAI
+DIBAYAR     = Rp 100.000
+KEMBALIAN   = Rp 75.000
+------------------------------
+
+[16-11-2026 12:14:01] Kasir: nic
+- AQUA x30 @ Rp 3.000 = Rp 90.000
+TOTAL BAYAR = Rp 90.000
+METODE      = TUNAI
+DIBAYAR     = Rp 4.000.000
+KEMBALIAN   = Rp 3.910.000
+------------------------------
+
+[18-11-2026 01:56:28] Kasir: jeffrey
+- CHITATO x9 @ Rp 10.000 = Rp 90.000
+- PENCIL 2B x2 @ Rp 2.500 = Rp 5.000
+TOTAL BAYAR = Rp 95.000
+METODE      = TUNAI
+DIBAYAR     = Rp 200.000
+KEMBALIAN   = Rp 105.000
+------------------------------
+
+[18-11-2026 01:57:26] Kasir: jeffrey
+- KECAP MANIS x1 @ Rp 5.000 = Rp 5.000
+- INDOMIE SOTO x9 @ Rp 3.000 = Rp 27.000
+TOTAL BAYAR = Rp 32.000
+METODE      = QRIS
+DIBAYAR     = Rp 32.000
+KEMBALIAN   = Rp 0
+------------------------------
+
+[18-11-2026 02:11:52] Kasir: nic
+- SABUN MANDI CAIR LUX 200ML x3 @ Rp 6.000 = Rp 18.000
+- MINYAK BIMOLI 1L x1 @ Rp 25.000 = Rp 25.000
+- CHITATO x3 @ Rp 10.000 = Rp 30.000
+TOTAL BAYAR = Rp 73.000
+METODE      = TUNAI
+DIBAYAR     = Rp 75.000
+KEMBALIAN   = Rp 2.000
+------------------------------
+
+[18-11-2026 07:15:17] Kasir: nic
+- KECAP ASIN x5 @ Rp 16.000 = Rp 80.000
+- MILO x1 @ Rp 2.500 = Rp 2.500
+- PENCIL 2B x7 @ Rp 2.500 = Rp 17.500
+TOTAL BAYAR = Rp 100.000
+METODE      = TUNAI
+DIBAYAR     = Rp 100.000
+KEMBALIAN   = Rp 0
+------------------------------
+
+[18-11-2026 09:46:47] Kasir: jeffrey
+- KECAP MANIS x7 @ Rp 5.000 = Rp 35.000
+TOTAL BAYAR = Rp 35.000
+METODE      = TUNAI
+DIBAYAR     = Rp 50.000
+KEMBALIAN   = Rp 15.000
+------------------------------
+
+[18-11-2026 09:47:56] Kasir: jeffrey
+- KECAP ASIN x84 @ Rp 16.000 = Rp 1.344.000
+TOTAL BAYAR = Rp 1.344.000
+METODE      = TUNAI
+DIBAYAR     = Rp 1.344.000
+KEMBALIAN   = Rp 0
+------------------------------

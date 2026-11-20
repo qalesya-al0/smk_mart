@@ -1,0 +1,109 @@
+{
+    "Emmagrant": {
+        "password": "ffbabbeec1ff8313db27b2844f2e306d3654246bef62230c7d7fc06b46180d0d",
+        "role": "petugas gudang",
+        "terhapus": 0
+    },
+    "Henrycavill": {
+        "password": "135371efec91693b3a7e133558a445474acbb6ce9d6238a539f6125b2f23b0bf",
+        "role": "admin",
+        "terhapus": 0
+    },
+    "jeffrey": {
+        "password": "05915d8ed7c2fdab4f5208ece124c9403ba408ed7e3b9a58a78f9bba42b0af54",
+        "role": "kasir",
+        "terhapus": 0
+    },
+    "Aliaimut": {
+        "password": "cb921d71fbf8a4cee2faabde75deffdb0371df4d0df360e5b348b6e1fc8ea697",
+        "role": "petugas gudang",
+        "terhapus": 0
+    },
+    "tyo": {
+        "password": "d1ca8732f3bdc89627617bfbb6281734e1f63603535a810e322938497e06c4bf",
+        "role": "kasir",
+        "terhapus": 0
+    },
+    "Tiara": {
+        "password": "d44dff939c596140dbd58dd9824a890b8b0c220fb9364957f86463c5b4aa2b74",
+        "role": "kasir",
+        "terhapus": 1,
+        "waktu_hapus": "14-11-2026 13:07:24"
+    },
+    "Sam": {
+        "password": "5ae36d4eba1d11d750066652650a44f3ac07e6efce1a95a1fb61121076cfab5e",
+        "role": "petugas gudang",
+        "terhapus": 0
+    },
+    "Sam& C:\\Users\\hp\\.local\\bin\\python3.14.exe \"c:/projects/PROJEK BU RULY/copy_1.py\"": {
+        "password": "e3e9fc033c2647b79bac54f75d0965c0715c6856e662fd02da8742100e5cda22",
+        "role": "petugas gudang",
+        "terhapus": 1
+    },
+    "Henry": {
+        "password": "a35631315448a397c7574045d7b4580eb1f1a3f51f04e3515396f572a682280f",
+        "role": "petugas gudang",
+        "terhapus": 0
+    },
+    "Anne": {
+        "password": "c115267f87ff021c1ac9169acd94a072a96d2f70868d39880a4e9a6f4e278450",
+        "role": "admin",
+        "terhapus": 0
+    },
+    "Tyo": {
+        "password": "d1ca8732f3bdc89627617bfbb6281734e1f63603535a810e322938497e06c4bf",
+        "role": "admin",
+        "terhapus": 0
+    },
+    "Emma": {
+        "password": "f651efd702658aa923d9f4eee5218896c0920a8f34f758da8237e100777fda16",
+        "role": "admin",
+        "terhapus": 0
+    },
+    "alia": {
+        "password": "c959e67c34c8a035a4d76fc40e1dffc43c57fa0125759fbe928057c9b7338e43",
+        "role": "admin",
+        "terhapus": 1,
+        "waktu_hapus": "12-11-2026 21:33:37"
+    },
+    "Alia": {
+        "password": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
+        "role": "admin",
+        "terhapus": 0
+    },
+    "Daniel": {
+        "password": "e35622e8e05879081d7b50822c294671dbfcb4d25953ae688c12093700613bb2",
+        "role": "kasir",
+        "terhapus": 0
+    },
+    "Lucy": {
+        "password": "68dbffbf80e186658a380001e8f304aa03bedf36741d39d40b5676e3d7d9de28",
+        "role": "admin",
+        "terhapus": 0
+    },
+    "nic": {
+        "password": "d7ca66e3e2850e9593d37d2b979d6043395532629396dbba11be55a7932a2db5",
+        "role": "kasir",
+        "terhapus": 0
+    },
+    "Shafa": {
+        "password": "b9c5e452d2694021cfb11f9c0efe99ab1e998b0300c3ea3f51ce8a998d8aa47b",
+        "role": "admin",
+        "terhapus": 0
+    },
+    "Athaya": {
+        "password": "a7d3336524170fdc6d2e3ea1acb6750a86d6626dd3fe547a54319fcef760ece0",
+        "role": "admin",
+        "terhapus": 0
+    },
+    "Meera": {
+        "password": "d93e4f7f12e738fdcb92da6b7d8b2b4527949fc129feb49d3a0ad1cf59d95718",
+        "role": "petugas gudang",
+        "terhapus": 0
+    },
+    "ale": {
+        "password": "21b77980ee714041e2f6bd80a2a932db8122ad53d171194b3ca4b40d136ee129",
+        "role": "kasir",
+        "terhapus": 0
+    }
+}

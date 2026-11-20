@@ -1,0 +1,28 @@
+[2026-10-25 01:06:39.704382] Henry | B005 | Nama MIE KUAH KARI -> INDOMIE KARI AYAM
+[2026-10-25 01:07:41.654392] Henry | B006 | Nama MINYAK BIMOLI -> MINYAK BIMOLI 1L
+[2026-11-12 07:25:19.934438] Emmagrant | B005 | Harga beli 0 -> 3000, harga_jual 3000 -> 3500
+[2026-11-12 07:57:08.504644] Tyo | B009 | Harga beli 0 -> 15500, harga_jual 15000 -> 16000
+[2026-11-12 21:36:08.593164] Shafa | B010 | Barang SUNLIGHT 650ML dihapus
+[2026-11-12 21:36:33.259758] Shafa | B010 | Barang SUNLIGHT 650ML dipulihkan
+[2026-11-12 21:40:48.370881] Emmagrant | B001 | Harga beli 0 -> 2800, harga_jual 3000 -> 3000
+[16-11-2026 01:37:50] Tyo | B015 | Barang masuk +5 (stok 95->100), harga beli 2800->2900, harga jual 3000->3500
+[16-11-2026 01:52:14] Tyo | B016 | Barang baru 'NABATI COKLAT' ditambahkan (stok awal: 100)
+[16-11-2026 02:02:36] Emmagrant | B017 | Barang baru 'COKLAT SILVERQUEEN CHUNKY BAR 82gr' ditambahkan (stok awal: 100)
+[16-11-2026 02:03:58] Emmagrant | B009 | Barang keluar -6 (stok 96->90) | Alasan: kadaluarsa
+[16-11-2026 12:02:57] Tyo | B018 | Barang baru 'sf' ditambahkan (stok awal: 12)
+[16-11-2026 12:18:59] Tyo | B019 | Barang baru 'asdf' ditambahkan (stok awal: 300)
+[16-11-2026 12:24:15] Emmagrant | B011 | Barang MILO dipulihkan
+[18-11-2026 02:04:45] Emmagrant | B002 | Harga beli 0 -> 9600, harga_jual 10000 -> 9600
+[18-11-2026 02:05:12] Emmagrant | B002 | Harga beli 9600 -> 9600, harga_jual 9600 -> 10000
+[18-11-2026 02:05:45] Emmagrant | B003 | Harga beli 0 -> 3000, harga_jual 3500 -> 3500
+[18-11-2026 02:06:36] Emmagrant | B004 | Harga beli 0 -> 2600, harga_jual 3000 -> 3000
+[18-11-2026 02:07:20] Emmagrant | B006 | Harga beli 0 -> 23000, harga_jual 25000 -> 25000
+[18-11-2026 02:07:57] Emmagrant | B007 | Harga beli 0 -> 35200, harga_jual 37000 -> 37000
+[18-11-2026 02:08:22] Emmagrant | B008 | Harga beli 0 -> 4300, harga_jual 5000 -> 5000
+[18-11-2026 02:08:54] Emmagrant | B010 | Harga beli 0 -> 9250, harga_jual 10000 -> 10000
+[18-11-2026 02:09:35] Emmagrant | B011 | Harga beli 0 -> 1900, harga_jual 2500 -> 2500
+[18-11-2026 02:10:09] Emmagrant | B012 | Harga beli 0 -> 5350, harga_jual 6000 -> 6000
+[18-11-2026 02:10:32] Emmagrant | B013 | Harga beli 0 -> 2400, harga_jual 3000 -> 3000
+[18-11-2026 09:39:18] Emmagrant | B020 | Barang baru 'DETERGEN CAIR REVILL 675 ml' ditambahkan (stok awal: 100)
+[18-11-2026 09:42:00] Emmagrant | B020 | Harga beli 19000 -> 20000, harga_jual 19800 -> 20900
+[18-11-2026 09:42:57] Emmagrant | B018 | Barang keluar -12 (stok 12->0) | Alasan: rusak

@@ -1,0 +1,134 @@
+[
+    {
+        "waktu": "18-11-2026 01:56:28",
+        "kasir": "jeffrey",
+        "metode": "TUNAI",
+        "total": 95000,
+        "items": [
+            {
+                "kode": "B002",
+                "nama": "CHITATO",
+                "jumlah": 9,
+                "harga_beli": 0,
+                "harga_jual": 10000
+            },
+            {
+                "kode": "B014",
+                "nama": "PENCIL 2B",
+                "jumlah": 2,
+                "harga_beli": 2000,
+                "harga_jual": 2500
+            }
+        ]
+    },
+    {
+        "waktu": "18-11-2026 01:57:26",
+        "kasir": "jeffrey",
+        "metode": "QRIS",
+        "total": 32000,
+        "items": [
+            {
+                "kode": "B008",
+                "nama": "KECAP MANIS",
+                "jumlah": 1,
+                "harga_beli": 0,
+                "harga_jual": 5000
+            },
+            {
+                "kode": "B004",
+                "nama": "INDOMIE SOTO",
+                "jumlah": 9,
+                "harga_beli": 0,
+                "harga_jual": 3000
+            }
+        ]
+    },
+    {
+        "waktu": "18-11-2026 02:11:52",
+        "kasir": "nic",
+        "metode": "TUNAI",
+        "total": 73000,
+        "items": [
+            {
+                "kode": "B012",
+                "nama": "SABUN MANDI CAIR LUX 200ML",
+                "jumlah": 3,
+                "harga_beli": 5350,
+                "harga_jual": 6000
+            },
+            {
+                "kode": "B006",
+                "nama": "MINYAK BIMOLI 1L",
+                "jumlah": 1,
+                "harga_beli": 23000,
+                "harga_jual": 25000
+            },
+            {
+                "kode": "B002",
+                "nama": "CHITATO",
+                "jumlah": 3,
+                "harga_beli": 9600,
+                "harga_jual": 10000
+            }
+        ]
+    },
+    {
+        "waktu": "18-11-2026 07:15:17",
+        "kasir": "nic",
+        "metode": "TUNAI",
+        "total": 100000,
+        "items": [
+            {
+                "kode": "B009",
+                "nama": "KECAP ASIN",
+                "jumlah": 5,
+                "harga_beli": 15500,
+                "harga_jual": 16000
+            },
+            {
+                "kode": "B011",
+                "nama": "MILO",
+                "jumlah": 1,
+                "harga_beli": 1900,
+                "harga_jual": 2500
+            },
+            {
+                "kode": "B014",
+                "nama": "PENCIL 2B",
+                "jumlah": 7,
+                "harga_beli": 2000,
+                "harga_jual": 2500
+            }
+        ]
+    },
+    {
+        "waktu": "18-11-2026 09:46:47",
+        "kasir": "jeffrey",
+        "metode": "TUNAI",
+        "total": 35000,
+        "items": [
+            {
+                "kode": "B008",
+                "nama": "KECAP MANIS",
+                "jumlah": 7,
+                "harga_beli": 4300,
+                "harga_jual": 5000
+            }
+        ]
+    },
+    {
+        "waktu": "18-11-2026 09:47:56",
+        "kasir": "jeffrey",
+        "metode": "TUNAI",
+        "total": 1344000,
+        "items": [
+            {
+                "kode": "B009",
+                "nama": "KECAP ASIN",
+                "jumlah": 84,
+                "harga_beli": 15500,
+                "harga_jual": 16000
+            }
+        ]
+    }
+]
