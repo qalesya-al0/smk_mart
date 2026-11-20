@@ -677,8 +677,9 @@ def barang_keluar(petugas):
     if jumlah is None:
         print("Dibatalkan.")
         return
-    alasan = input_pilihan("Alasan (RUSAK/KADALUARSA/RETUR/LAINNYA): ", ALASAN_KELUAR)
-    keterangan = input_teks("Keterangan : ")
+    print("Alasan: 1. RUSAK  2. KADALUARSA  3. RETUR  4. LAINNYA")
+    alasan = input_pilihan("Pilih alasan (angka atau nama): ", ALASAN_KELUAR, nomor=True)
+    keterangan = input_teks("Keterangan (Enter = -): ", default="-")
     id_keluar = buat_id("KLR", "keluar", "id")
     b["stok"] -= jumlah
     db["keluar"].append({"id": id_keluar, "tanggal": tanggal_hari_ini(), "kode": b["kode"],
@@ -690,17 +691,16 @@ def barang_keluar(petugas):
     print(f"Tercatat {id_keluar}. Stok {b['nama']} sekarang {b['stok']} (status {status_stok(b)}).")
 
 def cetak_peringatan():
-    """Daftar barang berstatus MINIMUM atau HABIS."""
-    print("PERINGATAN STOK")
+    """Barang berstatus MINIMUM atau HABIS, ditandai ⚠️."""
+    print("STOK HAMPIR HABIS")
     daftar = [b for b in db["barang"] if status_stok(b) != "AMAN"]
     if not daftar:
         print("Semua stok aman.")
         return
     lebar = max(len(b["nama"]) for b in daftar)
     for b in daftar:
-        label = f"[{status_stok(b)}]"
-        print(f"{label:<10}{b['kode']}  {b['nama']:<{lebar}}  stok {b['stok']:<4} min {b['stok_min']}")
-
+        print(f"⚠️ {b['kode']}  {b['nama']:<{lebar}}  stok {b['stok']:<4} min {b['stok_min']:<4} {status_stok(b)}")
+        
 def hitung_status():
     jumlah = {"AMAN": 0, "MINIMUM": 0, "HABIS": 0}
     for b in db["barang"]:
