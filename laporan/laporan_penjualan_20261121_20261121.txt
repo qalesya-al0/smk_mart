@@ -1,0 +1,29 @@
+==========================================
+LAPORAN PENJUALAN SMK MART
+==========================================
+Periode : 21-11-2026 s.d. 21-11-2026
+Dicetak : 21-11-2026 13:10:08
+
+DAFTAR TRANSAKSI
+No     | Tanggal    | Waktu    | Kasir |        Total |        Bayar |   Kembali
+-------+------------+----------+-------+--------------+--------------+----------
+TRX002 | 21-11-2026 | 11:36:51 | emma  |    Rp 80.000 |    Rp 80.000 |      Rp 0
+TRX003 | 21-11-2026 | 12:13:39 | emma  | Rp 1.680.000 | Rp 1.700.000 | Rp 20.000
+
+Jumlah transaksi : 2
+Total penjualan  : Rp 1.760.000
+Untung kotor     : Rp 38.400
+
+PENJUALAN PER HARI
+21-11-2026 : 2 transaksi, Rp 1.760.000
+
+BARANG TERJUAL
+No | Kode   | Nama                          | Terjual |    Penjualan | Untung kotor
+---+--------+-------------------------------+---------+--------------+-------------
+ 1 | BRG001 | MINYAK BIMOLI 1L              |      48 | Rp 1.680.000 |    Rp 38.400
+ 2 | BRG002 | BERAS RAJA ULTIMA PREMIUM 5kg |       1 |    Rp 80.000 |         Rp 0
+5 terlaris: BRG001 (48), BRG002 (1)
+Untung kotor hanya dihitung untuk barang yang harga belinya sudah diisi.
+
+TOTAL PENJUALAN PER KASIR
+emma : 2 transaksi, Rp 1.760.000

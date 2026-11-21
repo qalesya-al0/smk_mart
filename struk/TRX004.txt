@@ -1,0 +1,17 @@
+==========================================
+                 SMK MART                 
+==========================================
+No. Transaksi : TRX004
+Tanggal       : 21-11-2026 13:45:01
+Kasir         : Nicholas
+------------------------------------------
+BERAS RAJA ULTIMA PREMIUM 5kg
+  9 x 80.000                       720.000
+EMINA BRIGHT STUFF TONE UP GEL 20ml
+  1 x 21.000                        21.000
+------------------------------------------
+TOTAL                           Rp 741.000
+BAYAR                           Rp 750.000
+KEMBALI                           Rp 9.000
+==========================================
+      Terima kasih telah berbelanja!      
