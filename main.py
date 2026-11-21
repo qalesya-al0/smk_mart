@@ -1,14 +1,3 @@
-"""
-SMK MART - Aplikasi Toko (Python 3, konsol)
-Sesuai petunjuk SAS Kelas X RPL.
-
-Cara menjalankan:
-    python main.py
-
-Data disimpan di folder data/ (file .txt, kolom dipisah tanda |).
-Struk disimpan di folder struk/, laporan di folder laporan/.
-Semua folder dan file dibuat otomatis kalau belum ada.
-"""
 import getpass
 import hashlib
 import os
