@@ -6,3 +6,8 @@ MSK005|2026-11-21|BRG004|100|CV Cantik Pesona Kosmetik|ale
 MSK006|2026-11-21|BRG005|100|CV Cantik Pesona Kosmetik|ale
 MSK007|2026-11-21|BRG006|100|CV Cantik Pesona Kosmetik|ale
 MSK008|2026-11-21|BRG007|100|PT Sehat Farma Distribusi|ale
+MSK009|2026-11-22|BRG008|100|PT. Tarunakusuma Purinusa|ale
+MSK010|2026-11-22|BRG009|100|PT. Tarunakusuma Purinusa|ale
+MSK011|2026-11-22|BRG010|100|PT Bersih Kilau Abadi|ale
+MSK012|2026-11-22|BRG011|100|PT Nusantara Boga Jaya|ale
+MSK013|2026-11-22|BRG003|100|CV Cemilan Makmur Sejahtera|ale
