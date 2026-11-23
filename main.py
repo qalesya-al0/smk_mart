@@ -20,12 +20,9 @@ MAKS_LOGIN = 3
 PERAN = ("admin", "kasir", "gudang")
 ALASAN_KELUAR = ("RUSAK", "KADALUARSA", "RETUR", "LAINNYA")
 
-# Bonus: password baru disimpan sebagai hash SHA-256 (hashlib).
-# Password lama berupa teks biasa (data contoh) tetap bisa dipakai login.
-# Ubah ke False bila versi C# belum mendukung hash.
 PAKAI_HASH = True
 
-# Nama tabel -> urutan kolom di file (urutan HARUS sama dengan petunjuk SAS)
+
 SKEMA = {
     "pengguna": ["username", "password", "nama", "peran", "status"],
     "barang": ["kode", "nama", "kategori", "harga", "stok", "stok_min"],
@@ -34,6 +31,8 @@ SKEMA = {
     "masuk": ["id", "tanggal", "kode", "jumlah", "pemasok", "petugas"],
     "keluar": ["id", "tanggal", "kode", "jumlah", "alasan", "keterangan", "petugas"],
     "beli": ["kode", "harga_beli"],        # tambahan: untuk hitung keuntungan kotor
+    "lapis": ["kode", "sisa", "harga_beli"],   # BARU: batch stok (urutan FIFO)
+    "modal": ["no", "kode", "modal"],
 }
 NAMA_FILE = {
     "pengguna": "pengguna.txt",
@@ -43,11 +42,12 @@ NAMA_FILE = {
     "masuk": "barang_masuk.txt",
     "keluar": "barang_keluar.txt",
     "beli": "harga_beli.txt",
+    "lapis": "lapisan_stok.txt",
+    "modal": "modal_transaksi.txt", 
 }
 FILE_LOG = "log_aktivitas.txt"
 KOLOM_ANGKA = {"harga", "stok", "stok_min", "total", "bayar", "kembalian",
-               "jumlah", "subtotal", "harga_beli"}
-
+               "jumlah", "subtotal", "harga_beli", "sisa", "modal"}
 db = {tabel: [] for tabel in SKEMA}   # seluruh data di memori
 
 
@@ -684,6 +684,45 @@ def atur_harga_beli(kode, nilai):
     simpan("beli")
 
 
+def sinkron_lapis(b):
+    """Stok lama (sebelum ada fitur batch) dijadikan satu batch dengan harga beli terakhir."""
+    tercatat = sum(l["sisa"] for l in db["lapis"] if l["kode"] == b["kode"])
+    selisih = b["stok"] - tercatat
+    if selisih > 0:
+        db["lapis"].insert(0, {"kode": b["kode"], "sisa": selisih,
+                               "harga_beli": harga_beli(b["kode"])})
+
+
+def pakai_lapis(b, jumlah):
+    """Ambil stok dari batch terlama dulu (FIFO). Return total modal. Panggil SEBELUM stok dikurangi."""
+    sinkron_lapis(b)
+    modal, perlu = 0, jumlah
+    for l in list(db["lapis"]):
+        if perlu == 0:
+            break
+        if l["kode"] != b["kode"]:
+            continue
+        ambil = min(l["sisa"], perlu)
+        modal += ambil * l["harga_beli"]
+        l["sisa"] -= ambil
+        perlu -= ambil
+        if l["sisa"] == 0:
+            db["lapis"].remove(l)
+    simpan("lapis")
+    return modal
+
+
+def tanya_harga_jual(b, petugas):
+    """Tanya harga jual baru. Berlaku untuk SEMUA stok (lama dan baru)."""
+    print(f"Harga jual sekarang : {rupiah(b['harga'])}")
+    baru = input_angka(f"Harga jual baru (Enter = tetap {angka(b['harga'])}): ", 1,
+                       default=b["harga"])
+    if baru != b["harga"]:
+        lama, b["harga"] = b["harga"], baru
+        simpan("barang")
+        catat_log(petugas["username"], f"UBAH HARGA JUAL {b['kode']} {lama}->{baru}")
+        print(f"Harga jual diubah {rupiah(lama)} -> {rupiah(baru)} (berlaku untuk semua stok).")
+
 def tambah_barang(admin):
     print("\nTAMBAH BARANG")
     kode = buat_id("BRG", "barang", "kode")
@@ -734,6 +773,7 @@ def ubah_barang(admin):
         atur_harga_beli(b["kode"], baru)
         catat_log(admin["username"], f"UBAH BARANG {b['kode']} harga_beli {lama}->{baru}")
         print("Harga beli berhasil diubah.")
+        tanya_harga_jual(b, admin)
         return
     else:
         print("Dibatalkan.")
@@ -767,6 +807,8 @@ def hapus_barang(admin):
         return
     db["barang"].remove(b)
     db["beli"] = [r for r in db["beli"] if r["kode"] != b["kode"]]
+    db["lapis"] = [r for r in db["lapis"] if r["kode"] != b["kode"]]
+    simpan("lapis")
     simpan("barang")
     simpan("beli")
     catat_log(admin["username"], f"HAPUS BARANG {b['kode']}")
@@ -803,14 +845,30 @@ def barang_masuk(petugas):
             pemasok = input_teks(f"Pemasok [{pemasok}] (Enter = sama): ", default=pemasok)
         else:
             pemasok = input_teks("Pemasok : ")
+        lama_beli = harga_beli(b["kode"])
+        if lama_beli:
+            beli = input_angka(f"Harga beli per unit (Enter = tetap {angka(lama_beli)}): ",
+                               1, default=lama_beli)
+        else:
+            beli = input_angka("Harga beli per unit: ", 1)
+
         id_masuk = buat_id("MSK", "masuk", "id")
         status_lama = status_stok(b)
+
+        sinkron_lapis(b)
+        if beli != lama_beli:
+            print(f"Harga beli berubah: {rupiah(lama_beli)} -> {rupiah(beli)}")
+            atur_harga_beli(b["kode"], beli)
+            tanya_harga_jual(b, petugas)
+
         b["stok"] += jumlah
+        db["lapis"].append({"kode": b["kode"], "sisa": jumlah, "harga_beli": beli})
+        simpan("lapis")
         db["masuk"].append({"id": id_masuk, "tanggal": tanggal_hari_ini(), "kode": b["kode"],
                             "jumlah": jumlah, "pemasok": pemasok, "petugas": petugas["username"]})
         simpan("masuk")
         simpan("barang")
-        catat_log(petugas["username"], f"BARANG MASUK {id_masuk} {b['kode']} {jumlah}")
+        catat_log(petugas["username"], f"BARANG MASUK {id_masuk} {b['kode']} {jumlah} beli {beli}")
         dicatat += 1
         print(f"Tercatat {id_masuk}: {b['nama']} stok sekarang {b['stok']} "
               f"(status {status_lama} -> {status_stok(b)}).")
@@ -838,6 +896,7 @@ def barang_keluar(petugas):
         alasan = input_pilihan("Pilih alasan (angka atau nama): ", ALASAN_KELUAR, nomor=True)
         keterangan = input_teks("Keterangan (Enter = -): ", default="-")
         id_keluar = buat_id("KLR", "keluar", "id")
+        pakai_lapis(b, jumlah)
         b["stok"] -= jumlah
         db["keluar"].append({"id": id_keluar, "tanggal": tanggal_hari_ini(), "kode": b["kode"],
                              "jumlah": jumlah, "alasan": alasan, "keterangan": keterangan,
@@ -1043,13 +1102,16 @@ def selesaikan_transaksi(kasir, keranjang, total, bayar):
     rincian = []
     for kode, jml in keranjang.items():
         b = cari_kode(kode)
+        modal = pakai_lapis(b, jml)            # BARU: sebelum stok dikurangi
         b["stok"] -= jml
         rincian.append({"no": trx["no"], "kode": kode, "nama": b["nama"], "harga": b["harga"],
                         "jumlah": jml, "subtotal": b["harga"] * jml})
+        db["modal"].append({"no": trx["no"], "kode": kode, "modal": modal})   # BARU
     db["transaksi"].append(trx)
     db["detail"].extend(rincian)
     simpan("transaksi")
     simpan("detail")
+    simpan("modal")                            # BARU
     simpan("barang")
 
     struk = susun_struk(trx, rincian, kasir["nama"])
@@ -1148,14 +1210,21 @@ def awal_periode(kode):
     return hari.isoformat()
 
 
+def modal_baris(d):
+    """Modal asli saat terjual. Transaksi lama (tanpa catatan modal) pakai harga beli terakhir."""
+    for m in db["modal"]:
+        if m["no"] == d["no"] and m["kode"] == d["kode"]:
+            return m["modal"]
+    return harga_beli(d["kode"]) * d["jumlah"]
+
+
+def untung_baris(d):
+    modal = modal_baris(d)
+    return d["subtotal"] - modal if modal > 0 else 0
+
+
 def untung_kotor(nomor):
-    """(harga jual - harga beli) x jumlah. Barang tanpa harga beli tidak dihitung."""
-    untung = 0
-    for d in db["detail"]:
-        beli = harga_beli(d["kode"])
-        if d["no"] in nomor and beli > 0:
-            untung += (d["harga"] - beli) * d["jumlah"]
-    return untung
+    return sum(untung_baris(d) for d in db["detail"] if d["no"] in nomor)
 
 
 def susun_laporan_penjualan(awal, akhir):
@@ -1182,15 +1251,13 @@ def susun_laporan_penjualan(awal, akhir):
     baris.append("PENJUALAN PER HARI")
     baris += [f"{tampil_tanggal(h)} : {jml} transaksi, {rupiah(tot)}"
               for h, (jml, tot) in sorted(per_hari.items())]
-
-    terjual = {}                                     # kode -> [nama, jumlah, omzet, untung]
+    terjual = {}   
     for d in db["detail"]:
         if d["no"] in nomor:
-            beli = harga_beli(d["kode"])
             r = terjual.setdefault(d["kode"], [d["nama"], 0, 0, 0])
             r[1] += d["jumlah"]
             r[2] += d["subtotal"]
-            r[3] += (d["harga"] - beli) * d["jumlah"] if beli > 0 else 0
+            r[3] += untung_baris(d)
     urut = sorted(terjual.items(), key=lambda x: (-x[1][1], x[0]))     # seri: urut kode
     baris += ["", "BARANG TERJUAL"]
     baris += format_tabel(["No", "Kode", "Nama", "Terjual", "Penjualan", "Untung kotor"],
