@@ -1,0 +1,34 @@
+==========================================
+LAPORAN PENJUALAN SMK MART
+==========================================
+Periode : 23-11-2026 s.d. 23-11-2026
+Dicetak : 23-11-2026 10:12:48
+
+DAFTAR TRANSAKSI
+No     | Tanggal    | Waktu    | Kasir |        Total |        Bayar |   Kembali
+-------+------------+----------+-------+--------------+--------------+----------
+TRX006 | 23-11-2026 | 08:05:28 | emma  |   Rp 335.000 |   Rp 350.000 | Rp 15.000
+TRX007 | 23-11-2026 | 09:05:36 | emma  | Rp 3.850.000 | Rp 3.850.000 |      Rp 0
+TRX008 | 23-11-2026 | 10:11:10 | emma  |    Rp 23.000 |    Rp 23.000 |      Rp 0
+TRX009 | 23-11-2026 | 10:11:58 | emma  | Rp 2.392.000 | Rp 2.392.000 |      Rp 0
+TRX010 | 23-11-2026 | 10:12:23 | emma  |   Rp 115.000 |   Rp 115.000 |      Rp 0
+
+Jumlah transaksi : 5
+Total penjualan  : Rp 6.715.000
+Untung kotor     : Rp 230.000
+
+PENJUALAN PER HARI
+23-11-2026 : 5 transaksi, Rp 6.715.000
+
+BARANG TERJUAL
+No | Kode   | Nama                                           | Terjual |    Penjualan | Untung kotor
+---+--------+------------------------------------------------+---------+--------------+-------------
+ 1 | BRG001 | MINYAK BIMOLI 1L                               |     110 | Rp 3.850.000 |  Rp -110.000
+ 2 | BRG012 | MINYAK FITRI 200ml                             |     110 | Rp 2.530.000 |   Rp 322.000
+ 3 | BRG004 | WARDAH SUNSCREEN ACNE CALMING SPF 35PA+++ 35ml |       9 |   Rp 315.000 |    Rp 14.400
+ 4 | BRG008 | KAPAS SARIAYU 35g                              |       2 |    Rp 20.000 |     Rp 3.600
+5 terlaris: BRG001 (110), BRG012 (110), BRG004 (9), BRG008 (2)
+Untung kotor hanya dihitung untuk barang yang harga belinya sudah diisi.
+
+TOTAL PENJUALAN PER KASIR
+emma : 5 transaksi, Rp 6.715.000
