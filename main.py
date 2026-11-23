@@ -238,10 +238,12 @@ def input_pilihan(pesan, valid, default=None, nomor=False):
         print("Pilihan tidak valid. Pilih salah satu: " + ", ".join(str(v) for v in valid))
 
 
-def input_tanggal(pesan):
-    """Tanggal DD-MM-YYYY -> dikembalikan sebagai YYYY-MM-DD."""
+def input_tanggal(pesan, boleh_batal=False):
+    """Tanggal DD-MM-YYYY -> dikembalikan sebagai YYYY-MM-DD. 0 = batal."""
     while True:
         teks = input(pesan).strip()
+        if boleh_batal and teks in ("", "0", "batal"):
+            return None
         if not teks:
             print("Tanggal tidak boleh kosong.")
             continue
@@ -251,14 +253,20 @@ def input_tanggal(pesan):
             print("Format tanggal salah. Gunakan DD-MM-YYYY, contoh 04-11-2026.")
 
 
-def input_rentang_tanggal():
+def input_rentang_tanggal(boleh_batal=True):
+    ket = " (0 = batal)" if boleh_batal else ""
     while True:
-        awal = input_tanggal("Tanggal awal  (DD-MM-YYYY): ")
-        akhir = input_tanggal("Tanggal akhir (DD-MM-YYYY): ")
+        awal = input_tanggal(f"Tanggal awal  (DD-MM-YYYY){ket}: ", boleh_batal=boleh_batal)
+        if awal is None:
+            return None, None
+        akhir = input_tanggal(f"Tanggal akhir (DD-MM-YYYY){ket}: ", boleh_batal=boleh_batal)
+        if akhir is None:
+            return None, None
         if awal > akhir:
             print("Tanggal awal tidak boleh lebih besar dari tanggal akhir. Ulangi.")
             continue
         return awal, akhir
+
 
 
 def konfirmasi(pesan, default=True):
@@ -275,13 +283,20 @@ def konfirmasi(pesan, default=True):
         print("Jawab dengan 'y' atau 't'.")
 
 
+def input_password_aman(pesan):
+    """Gunakan getpass di terminal asli, dan fallback ke input biasa jika di IDLE."""
+    if "idlelib" in sys.modules:
+        return input(pesan)
+    return getpass.getpass(pesan)
+
+
 def input_password_baru(pesan="Password baru (min. 6 karakter): ", ulang=False):
     while True:
-        pw = getpass.getpass(pesan)
+        pw = input_password_aman(pesan)
         if len(pw) < 6:
             print("Password minimal 6 karakter.")
             continue
-        if ulang and getpass.getpass("Ulangi password: ") != pw:
+        if ulang and input_password_aman("Ulangi password: ") != pw:
             print("Password tidak sama. Ulangi.")
             continue
         return pw
@@ -303,11 +318,12 @@ def input_jumlah(pesan, tersedia):
 # MENU
 # ======================================================================
 def jalankan_menu(judul, items, teks_kembali="Kembali", sebelum=None):
-    """items = list of (teks, fungsi). 0 = kembali."""
     nomor = {str(i): fungsi for i, (_, fungsi) in enumerate(items, start=1)}
     while True:
+        muat_semua()  # Selalu baca data terbaru dari file saat kembali ke menu
         if sebelum:
             sebelum()
+
         print(f"\n{judul}")
         for i, (teks, _) in enumerate(items, start=1):
             print(f"{i}. {teks}")
@@ -364,7 +380,7 @@ def login():
     print("\n=== LOGIN SMK MART ===")
     for percobaan in range(1, MAKS_LOGIN + 1):
         username = input("Username : ").strip().lower()
-        password = getpass.getpass("Password : ")
+        password = input_password_aman("Password : ")
         user = cari_pengguna(username)
         sisa = f"(percobaan {percobaan} dari {MAKS_LOGIN})"
         if not user or not cocok_password(user["password"], password):
@@ -471,7 +487,7 @@ def reset_password(admin):
 
 def ganti_password(user):
     print("\nGANTI PASSWORD")
-    if not cocok_password(user["password"], getpass.getpass("Password lama : ")):
+    if not cocok_password(user["password"], input_password_aman("Password lama : ")):
         print("Password lama salah.")
         return
     user["password"] = format_password_simpan(input_password_baru(ulang=True))
@@ -570,7 +586,7 @@ def tabel_barang(daftar, peran):
         sel = [b["kode"], b["nama"], b["kategori"]]
         if peran == "admin":
             beli = harga_beli(b["kode"])
-            sel.append(rupiah(beli) if beli else "-")
+            sel.append(rupiah(beli) if beli is not None else "-")
         sel += [rupiah(b["harga"]), b["stok"]]
         if peran != "kasir":
             sel += [b["stok_min"], status_stok(b)]
@@ -644,11 +660,12 @@ def lihat_barang(peran):
         print("Semua   : ketik S (hapus kategori dan pencarian)")
         print("Kembali : ketik 0 atau Enter")
         s = input("Pilihan: ").strip()
-        besar = s.upper()
         if s in ("", "0"):
             return
-        if besar[0] in KRITERIA_URUT and besar[1:] in ("", "A", "D"):
-            kriteria, turun = KRITERIA_URUT[besar[0]][0], besar[1:] == "D"
+        besar = s.upper()
+        if besar[:1] in KRITERIA_URUT and besar[1:] in ("", "A", "D"):
+            kriteria, turun = KRITERIA_URUT[besar[:1]][0], besar[1:] == "D"
+
         elif besar == "K":
             pilihan = pilih_kategori()
             if pilihan:
@@ -667,11 +684,12 @@ def lihat_barang(peran):
 # ADMIN: kelola data barang (stok TIDAK diubah di sini)
 # ======================================================================
 def harga_beli(kode):
-    """Harga beli dari harga_beli.txt (0 = belum diisi)."""
+    """Harga beli dari harga_beli.txt (None = belum pernah diisi)."""
     for r in db["beli"]:
         if r["kode"] == kode:
             return r["harga_beli"]
-    return 0
+    return None
+
 
 
 def atur_harga_beli(kode, nilai):
@@ -689,9 +707,9 @@ def sinkron_lapis(b):
     tercatat = sum(l["sisa"] for l in db["lapis"] if l["kode"] == b["kode"])
     selisih = b["stok"] - tercatat
     if selisih > 0:
+        beli = harga_beli(b["kode"])
         db["lapis"].insert(0, {"kode": b["kode"], "sisa": selisih,
-                               "harga_beli": harga_beli(b["kode"])})
-
+                               "harga_beli": beli if beli is not None else 0})
 
 def pakai_lapis(b, jumlah):
     """Ambil stok dari batch terlama dulu (FIFO). Return total modal. Panggil SEBELUM stok dikurangi."""
@@ -723,28 +741,55 @@ def tanya_harga_jual(b, petugas):
         catat_log(petugas["username"], f"UBAH HARGA JUAL {b['kode']} {lama}->{baru}")
         print(f"Harga jual diubah {rupiah(lama)} -> {rupiah(baru)} (berlaku untuk semua stok).")
 
+def input_kategori_barang():
+    """Pilih kategori yang sudah ada lewat nomor (1, 2, 3...) atau ketik nama kategori baru."""
+    daftar = sorted({b["kategori"] for b in db["barang"] if b["kategori"]})
+    if daftar:
+        print("\nPilih Kategori (ketik nomor atau ketik kategori baru):")
+        for i, kat in enumerate(daftar, start=1):
+            print(f"  {i}. {kat}")
+    while True:
+        teks = input_teks("Kategori            : ")
+        if teks.isdigit():
+            idx = int(teks)
+            if 1 <= idx <= len(daftar):
+                return daftar[idx - 1]
+            print(f"Nomor kategori tidak ada (1-{len(daftar)}). Ketik nomor yang valid atau nama kategori baru.")
+            continue
+        return teks
+
+
 def tambah_barang(admin):
+    muat_semua()
     print("\nTAMBAH BARANG")
     kode = buat_id("BRG", "barang", "kode")
     print(f"Kode barang otomatis : {kode}")
-    nama = input_teks("Nama barang (0 = batal) : ", boleh_batal=True)
-    if nama is None:
-        print("Dibatalkan.")
-        return
-    kategori = input_teks("Kategori            : ")
+    while True:
+        nama = input_teks("Nama barang (0 = batal) : ", boleh_batal=True)
+        if nama is None:
+            print("Dibatalkan.")
+            return
+        duplikat = [b for b in db["barang"] if b["nama"].lower() == nama.lower()]
+        if duplikat:
+            print(f"Peringatan: Barang '{duplikat[0]['nama']}' sudah ada ({duplikat[0]['kode']}).")
+            if not konfirmasi("Tetap tambahkan dengan nama ini?", default=False):
+                continue
+        break
+    kategori = input_kategori_barang()
     harga = input_angka("Harga jual (Rp)      : ", 1)
-    beli = input_angka("Harga beli (Enter = lewati): ", 0, default=0)
+    beli = input_angka("Harga beli (Enter = lewati): ", 0, default=-1)
     stok_min = input_angka("Stok minimum (Enter = 5): ", 0, default=5)
     db["barang"].append({"kode": kode, "nama": nama, "kategori": kategori,
                          "harga": harga, "stok": 0, "stok_min": stok_min})
     simpan("barang")
-    if beli > 0:
+    if beli >= 0:
         atur_harga_beli(kode, beli)
     catat_log(admin["username"], f"TAMBAH BARANG {kode}")
     print(f"Barang {kode} ditambahkan. Stok awal 0 (isi lewat Barang Masuk di menu gudang).")
 
 
 def ubah_barang(admin):
+    muat_semua()
     print("\nUBAH BARANG")
     tabel_barang(db["barang"], "admin")
     b = pilih_barang("Kode barang yang diubah")
@@ -762,19 +807,25 @@ def ubah_barang(admin):
     if pilih == "1":
         kolom, baru = "nama", input_teks("Nama baru       : ")
     elif pilih == "2":
-        kolom, baru = "kategori", input_teks("Kategori baru   : ")
+        kolom, baru = "kategori", input_kategori_barang()
     elif pilih == "3":
         kolom, baru = "harga", input_angka("Harga jual baru (Rp) : ", 1)
     elif pilih == "4":
         kolom, baru = "stok_min", input_angka("Stok minimum baru: ", 0)
     elif pilih == "5":
         lama = harga_beli(b["kode"])
-        baru = input_angka("Harga beli baru (Rp) : ", 1)
+        baru = input_angka("Harga beli baru (Rp) : ", 0)
         atur_harga_beli(b["kode"], baru)
+        lapis_barang = [l for l in db["lapis"] if l["kode"] == b["kode"]]
+        if lapis_barang and konfirmasi("Perbarui juga harga modal untuk sisa stok saat ini?"):
+            for l in lapis_barang:
+                l["harga_beli"] = baru
+            simpan("lapis")
         catat_log(admin["username"], f"UBAH BARANG {b['kode']} harga_beli {lama}->{baru}")
         print("Harga beli berhasil diubah.")
         tanya_harga_jual(b, admin)
         return
+
     else:
         print("Dibatalkan.")
         return
@@ -792,6 +843,7 @@ def barang_punya_riwayat(kode):
 
 
 def hapus_barang(admin):
+    muat_semua()
     print("\nHAPUS BARANG")
     tabel_barang(db["barang"], "admin")
     b = pilih_barang("Kode barang yang dihapus")
@@ -829,6 +881,7 @@ def kelola_barang(admin):
 # ======================================================================
 def barang_masuk(petugas):
     """Catat barang masuk satu per satu, otomatis lanjut ke barang berikutnya."""
+    muat_semua()
     print("\nCATAT BARANG MASUK")
     pemasok, dicatat = None, 0
     while True:
@@ -846,18 +899,20 @@ def barang_masuk(petugas):
         else:
             pemasok = input_teks("Pemasok : ")
         lama_beli = harga_beli(b["kode"])
-        if lama_beli:
-            beli = input_angka(f"Harga beli per unit (Enter = tetap {angka(lama_beli)}): ",
-                               1, default=lama_beli)
+        if lama_beli is not None:
+           beli = input_angka(f"Harga beli per unit (Enter = tetap {angka(lama_beli)}): ",
+                              0, default=lama_beli)
         else:
-            beli = input_angka("Harga beli per unit: ", 1)
+            beli = input_angka("Harga beli per unit: ", 0)
 
+        
         id_masuk = buat_id("MSK", "masuk", "id")
         status_lama = status_stok(b)
 
         sinkron_lapis(b)
         if beli != lama_beli:
-            print(f"Harga beli berubah: {rupiah(lama_beli)} -> {rupiah(beli)}")
+            ket_lama = rupiah(lama_beli) if lama_beli is not None else "belum diisi"
+            print(f"Harga beli berubah: {ket_lama} -> {rupiah(beli)}")
             atur_harga_beli(b["kode"], beli)
             tanya_harga_jual(b, petugas)
 
@@ -877,6 +932,7 @@ def barang_masuk(petugas):
 
 def barang_keluar(petugas):
     """Catat barang keluar (selain penjualan), otomatis lanjut ke barang berikutnya."""
+    muat_semua()
     print("\nCATAT BARANG KELUAR (selain penjualan)")
     dicatat = 0
     while True:
@@ -943,16 +999,18 @@ def kartu_stok():
         print("Dibatalkan.")
         return
     tanggal_trx = {t["no"]: t["tanggal"] for t in db["transaksi"]}
-    riwayat = []   # (tanggal, urutan, jenis, jumlah, keterangan)
+    trx_info = {t["no"]: (t["tanggal"], t["waktu"]) for t in db["transaksi"]}
+    riwayat = []   # (tanggal, waktu_atau_id, jenis, jumlah, keterangan)
     for m in db["masuk"]:
         if m["kode"] == b["kode"]:
-            riwayat.append((m["tanggal"], 0, "MASUK", m["jumlah"], f"{m['id']} dari {m['pemasok']}"))
+            riwayat.append((m["tanggal"], m["id"], "MASUK", m["jumlah"], f"{m['id']} dari {m['pemasok']}"))
     for k in db["keluar"]:
         if k["kode"] == b["kode"]:
-            riwayat.append((k["tanggal"], 1, "KELUAR", k["jumlah"], f"{k['alasan']} - {k['keterangan']}"))
+            riwayat.append((k["tanggal"], k["id"], "KELUAR", k["jumlah"], f"{k['alasan']} - {k['keterangan']}"))
     for d in db["detail"]:
         if d["kode"] == b["kode"]:
-            riwayat.append((tanggal_trx.get(d["no"], "0000-00-00"), 2, "TERJUAL", d["jumlah"], d["no"]))
+            tgl, wkt = trx_info.get(d["no"], ("0000-00-00", "00:00:00"))
+            riwayat.append((tgl, wkt, "TERJUAL", d["jumlah"], f"{d['no']} ({wkt})"))
     riwayat.sort(key=lambda r: (r[0], r[1], r[4]))
 
     print(f"\n{b['kode']} - {b['nama']}")
@@ -1090,6 +1148,7 @@ def susun_struk(trx, rincian, nama_kasir):
 
 def selesaikan_transaksi(kasir, keranjang, total, bayar):
     """Dipanggil setelah dikonfirmasi: kurangi stok, simpan data, cetak struk."""
+    muat_semua()
     for kode, jml in keranjang.items():                 # cek ulang sebelum stok dikurangi
         if jml > cari_kode(kode)["stok"]:
             print(f"Stok {cari_kode(kode)['nama']} tidak cukup lagi. Transaksi dibatalkan.")
@@ -1211,16 +1270,22 @@ def awal_periode(kode):
 
 
 def modal_baris(d):
-    """Modal asli saat terjual. Transaksi lama (tanpa catatan modal) pakai harga beli terakhir."""
+    """Modal asli saat terjual. Return None jika harga beli belum pernah diatur."""
     for m in db["modal"]:
         if m["no"] == d["no"] and m["kode"] == d["kode"]:
             return m["modal"]
-    return harga_beli(d["kode"]) * d["jumlah"]
+    beli = harga_beli(d["kode"])
+    return beli * d["jumlah"] if beli is not None else None
 
 
 def untung_baris(d):
     modal = modal_baris(d)
-    return d["subtotal"] - modal if modal > 0 else 0
+    if modal is None:
+        return 0
+    if modal == 0 and harga_beli(d["kode"]) is None:
+        return 0
+    return d["subtotal"] - modal
+
 
 
 def untung_kotor(nomor):
@@ -1305,6 +1370,8 @@ def laporan_penjualan():
             awal, akhir = awal_periode(pilih), tanggal_hari_ini()
         elif pilih == "4":
             awal, akhir = input_rentang_tanggal()
+            if awal is None: 
+                continue 
         else:
             print("Pilihan tidak valid.")
             continue
@@ -1353,6 +1420,9 @@ def susun_laporan_gudang(awal, akhir):
 def laporan_gudang():
     print("\nLAPORAN STOK DAN AKTIVITAS GUDANG")
     awal, akhir = input_rentang_tanggal()
+    if awal is None:
+        print("Dibatalkan.")
+        return
     tampilkan_dan_tawarkan_simpan(susun_laporan_gudang(awal, akhir), "laporan_gudang", awal, akhir)
 
 
