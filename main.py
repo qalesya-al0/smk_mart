@@ -487,6 +487,7 @@ def reset_password(admin):
 
 def ganti_password(user):
     print("\nGANTI PASSWORD")
+    user = cari_pengguna(user["username"])
     if not cocok_password(user["password"], input_password_aman("Password lama : ")):
         print("Password lama salah.")
         return
